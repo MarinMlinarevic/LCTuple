@@ -1,6 +1,8 @@
 #include "LCTuple.h"
 
 #include "TTree.h"
+#include "TFile.h"
+#include "TDirectory.h"
 
 #include <EVENT/MCParticle.h>
 #include <EVENT/ReconstructedParticle.h>
@@ -338,6 +340,10 @@ void LCTuple::init() {
   _nRun = 0 ;
   _nEvt = 0 ;
   
+  // The tree is created in the current ROOT directory, which can be a folder that another processor
+  // made for its histograms (AIDAProcessor does not leave it). Go to the top level of the same file.
+  if( gDirectory && gDirectory->GetFile() ) gDirectory->GetFile()->cd() ;
+
   _tree = new TTree( name().c_str() , "columnwise ntuple with LCIO data") ;
   
   //=====================================================
